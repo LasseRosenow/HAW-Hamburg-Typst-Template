@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0
 
 - Place table captions above tables (#15) Thanks @BennetKrz!
 - Add `appendix` helper function and example appendix with a tools and aids table (#15) Thanks @BennetKrz!

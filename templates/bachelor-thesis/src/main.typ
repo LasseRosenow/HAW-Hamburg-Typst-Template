@@ -1,4 +1,4 @@
-#import "@preview/haw-hamburg-bachelor-thesis:0.11.0": appendix, bachelor-thesis, declaration-of-independent-processing
+#import "@preview/haw-hamburg-bachelor-thesis:0.12.0": appendix, bachelor-thesis, declaration-of-independent-processing
 
 // Register abbreviations and glossary
 #import "dependencies.typ": make-glossary, print-glossary, register-glossary

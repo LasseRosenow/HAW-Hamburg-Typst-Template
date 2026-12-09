@@ -1,1 +1,1 @@
-#import "@preview/haw-hamburg:0.11.0": expose
+#import "@preview/haw-hamburg:0.12.0": expose
