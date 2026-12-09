@@ -1,1 +1,1 @@
-// The template code is in the shared "@preview/haw-hamburg" package.
+#import "@preview/haw-hamburg:0.11.0": appendix, declaration-of-independent-processing, master-thesis

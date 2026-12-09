@@ -4,6 +4,7 @@
 
 - Place table captions above tables
 - Add `appendix` helper function and example appendix with a tools and aids table (#15) Thanks @BennetKrz!
+- Re-export template functions from each template package's `lib.typ`
 
 ## 0.11.0
 
