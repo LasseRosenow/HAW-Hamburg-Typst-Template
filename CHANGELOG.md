@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.12.0
+## Unreleased
 
-- Make table captions appear above the actual table
-- Add an example appendix, with table styled as in the Latex template
+- Place table captions above tables
+- Add `appendix` helper function and example appendix with a tools and aids table (#15) Thanks @BennetKrz!
 
 ## 0.11.0
 

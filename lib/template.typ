@@ -105,7 +105,7 @@
   )
 
   // Table figure configuration
-  show figure.where(kind: table): set figure.caption(position: top) if is-thesis
+  show figure.where(kind: table): set figure.caption(position: top)
 
   // Heading Configuration
   let font_size = 10pt

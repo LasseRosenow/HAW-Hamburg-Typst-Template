@@ -1,4 +1,4 @@
-#import "@preview/haw-hamburg:0.11.0": bachelor-thesis, declaration-of-independent-processing
+#import "@preview/haw-hamburg:0.11.0": appendix, bachelor-thesis, declaration-of-independent-processing
 
 // Register abbreviations and glossary
 #import "dependencies.typ": make-glossary, print-glossary, register-glossary
@@ -59,20 +59,8 @@ ero, nonummy eget, consectetuer id, vulputate a, magna.",
     pagebreak(weak: true)
     bibliography("bibliography.bib", style: "./ieeetran.csl")
 
-    // Appendix: chapters are lettered (A, A.1, A.2 etc.)
-    {
-      set heading(numbering: "A.1", supplement: [Appendix])
-      counter(heading).update(0)
-      // Figures and tables are numbered per appendix chapter (Figure A1, Table A1 etc.)
-      // Reset it
-      show heading.where(level: 1): it => {
-        for kind in (image, table, raw) { counter(figure.where(kind: kind)).update(0) }
-        it
-      }
-      // Build new numbering scheme
-      set figure(numbering: n => numbering("A", counter(heading).get().first()) + str(n))
-      include "chapters/appendix.typ"
-    }
+    // Appendix (comment out to disable)
+    appendix(include "chapters/appendix.typ")
 
     // Declaration of independent processing (comment out to disable)
     declaration-of-independent-processing

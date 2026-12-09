@@ -96,6 +96,10 @@
     en: "Listings",
     de: "Listings",
   ),
+  appendix: value(
+    en: "Appendix",
+    de: "Anhang",
+  ),
   declaration-of-independent-processing: value(
     en: "Declaration of Independent Processing",
     de: "Erklärung zur selbstständigen Bearbeitung",

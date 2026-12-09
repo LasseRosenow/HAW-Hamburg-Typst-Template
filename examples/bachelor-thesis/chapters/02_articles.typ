@@ -51,21 +51,14 @@ Everyone is entitled in full equality to a fair and public hearing by an indepen
 
 #figure(caption: "Example figure", text("This is a figure"))
 
-And here comes a table. Did you note that the caption is on top?
-
 #figure(
+  caption: "Example table",
   table(
     columns: 2,
-    [*Amount*], [*Ingredient*],
-    [360g], [Baking flour],
-    [250g], [Butter (room temp.)],
-    [150g], [Brown sugar],
-    [100g], [Cane sugar],
-    [100g], [70% cocoa chocolate],
-    [100g], [35-40% cocoa chocolate],
-    [2], [Eggs],
-    [Pinch], [Salt],
-    [Drizzle], [Vanilla extract],
+    table.header([*Article*], [*Topic*]),
+    [Article 1], [Freedom and equality],
+    [Article 2], [Non-discrimination],
+    [Article 3], [Life, liberty, and security],
+    [Article 4], [Prohibition of slavery],
   ),
-  caption: "This could be your amazing table.",
 )
