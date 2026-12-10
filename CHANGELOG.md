@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
 - Expose section toggle parameters (`table-of-contents`, `list-of-figures`, `list-of-tables`, `listings`) on all templates
 - Fix running header bugs (exposé page 1, mid-page headings, final chapter)
