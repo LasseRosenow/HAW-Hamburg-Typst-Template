@@ -12,7 +12,7 @@ To use this package just add the following code to your [Typst](https://github.c
 #show: report.with(
   language: "en",
   title: "Example title",
-  author:"Example author",
+  author: "Example author",
   faculty: "Computer Science and Digital Society",
 )
 ```

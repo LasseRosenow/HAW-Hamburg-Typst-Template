@@ -17,7 +17,7 @@ To use this package just add the following code to your [Typst](https://github.c
   abstract-de: "Beispiel Zusammenfassung",
 
   title-en: "Example title",
-  keywords-en:  ("Keyword", "Important", "Super"),
+  keywords-en: ("Keyword", "Important", "Super"),
   abstract-en: "Example abstract",
 
   author: "The Computer",

@@ -14,7 +14,7 @@ To use this package just add the following code to your [Typst](https://github.c
 #show: report.with(
   language: "en",
   title: "Example title",
-  author:"Example author",
+  author: "Example author",
   faculty: "Computer Science and Digital Society",
 )
 ```
@@ -32,7 +32,7 @@ To use this package just add the following code to your [Typst](https://github.c
   abstract-de: "Beispiel Zusammenfassung",
 
   title-en: "Example title",
-  keywords-en:  ("Keyword", "Important", "Super"),
+  keywords-en: ("Keyword", "Important", "Super"),
   abstract-en: "Example abstract",
 
   author: "Example author",
@@ -56,7 +56,7 @@ To use this package just add the following code to your [Typst](https://github.c
   abstract-de: "Beispiel Zusammenfassung",
 
   title-en: "Example title",
-  keywords-en:  ("Keyword", "Important", "Super"),
+  keywords-en: ("Keyword", "Important", "Super"),
   abstract-en: "Example abstract",
 
   author: "The Computer",
@@ -83,11 +83,31 @@ To use this package just add the following code to your [Typst](https://github.c
 )
 ```
 
+## Optional Parameters & Helpers
+
+All template functions (`report`, `expose`, `bachelor-thesis`, `master-thesis`) accept the following optional parameters:
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `supervisors` | `()` | Single examiner string/content or an array of up to two examiners. |
+| `submission-date` | `none` | `datetime` printed on the cover / title page and stored in PDF metadata. |
+| `before-content` | `none` | Content inserted after the front-matter lists and before page 1 (e.g. list of abbreviations). |
+| `after-content` | `none` | Content appended after the main body (e.g. glossary, bibliography, appendix, declaration). |
+| `table-of-contents` | `true` | Toggle the table of contents. |
+| `list-of-figures` | `true` (theses) / `false` (report, exposé) | Toggle the list of figures (only shown if figures exist). |
+| `list-of-tables` | `true` (theses) / `false` (report, exposé) | Toggle the list of tables (only shown if tables exist). |
+| `listings` | `true` (theses) / `false` (report, exposé) | Toggle the list of code listings (only shown if raw figures exist). |
+
+Additional exported helpers:
+
+- **`appendix(body)`** — Switches headings to `A.1` numbering with localized `Appendix` / `Anhang` supplements and numbers figures per appendix chapter (`A.1`, `A.2`, ...).
+- **`declaration-of-independent-processing`** — Adds the localized HAW Hamburg Declaration of Independent Processing (*Erklärung zur selbstständigen Bearbeitung*). Place it inside `after-content` or at the end of your document.
+
 ## Examples
 
 Examples can be found inside of the [templates](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates) directory
 
-- For Bachelor  theses see: [Bachelor thesis example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/bachelor-thesis/src)
+- For Bachelor theses see: [Bachelor thesis example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/bachelor-thesis/src)
 - For Master theses see: [Master thesis example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/master-thesis/src)
 - For reports see: [Report example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/report/src)
 - For exposés see: [Expose example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/expose/src)
