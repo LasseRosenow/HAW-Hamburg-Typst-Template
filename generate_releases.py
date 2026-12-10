@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 
-import tomllib
-import shutil
+import json
 import os
+import shutil
 import subprocess
+import tomllib
 
 LIB_DIR = "lib"
 TEMPLATES_DIR = "templates"
@@ -51,13 +52,15 @@ def read_toml(path):
 
 def write_toml(data, path):
     def format_value(value):
-        """Format the value for TOML representation."""
+        """Format a Python value as valid TOML."""
         if isinstance(value, str):
-            return f'"{value}"'  # Use double quotes for strings
+            return json.dumps(value)
         elif isinstance(value, bool):
             return "true" if value else "false"
+        elif isinstance(value, list):
+            return "[" + ", ".join(format_value(item) for item in value) + "]"
         else:
-            return str(value)  # Convert numbers and other types to string
+            return str(value)
 
     with open(path, "w") as f:
         first_row = True
