@@ -1,4 +1,4 @@
-#import "@preview/haw-hamburg-expose:0.12.0": expose
+#import "@preview/haw-hamburg-expose:0.13.0": expose
 
 // Initialize template
 #show: expose.with(
