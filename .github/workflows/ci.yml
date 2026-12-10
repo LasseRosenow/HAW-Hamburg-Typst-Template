@@ -13,70 +13,18 @@ jobs:
 
       - uses: typst-community/setup-typst@v4
         with:
-          typst-version: "^0.15.0"
+          typst-version: "0.15.1"
 
-      - name: Compile all examples
-        run: |
-          for dir in examples/*/; do
-            echo "Compiling ${dir}main.typ"
-            typst compile --root . "${dir}main.typ" /tmp/out.pdf
-          done
+      - name: Run visual regression tests
+        run: python3 tests/run_tests.py
 
-      - name: Run template edge-case smoke tests
-        run: |
-          typst compile --root . - /tmp/edge_cases.pdf << 'EOF'
-          #import "/lib/lib.typ": bachelor-thesis, appendix, declaration-of-independent-processing
-          #show: bachelor-thesis.with(
-            language: "de",
-            title-de: [Ein _formatierter_ Titel],
-            keywords-de: (),
-            abstract-de: "Kurze deutsche Zusammenfassung.",
-            author: "Max Mustermann",
-            faculty: "",
-            study-course: "B.Sc. Informatik",
-            supervisors: none,
-            table-of-contents: true,
-            list-of-figures: false,
-            list-of-tables: false,
-            listings: false,
-            after-content: {
-              appendix({
-                heading[Anhang]
-                lorem(200)
-              })
-              declaration-of-independent-processing
-            },
-          )
-          = Einleitung
-          #lorem(100)
-          EOF
-
-          typst compile --root . - /tmp/report_toggles.pdf << 'EOF'
-          #import "/lib/lib.typ": report
-          #show: report.with(
-            language: "en",
-            title: "Report with toggles",
-            author: "Alice",
-            supervisors: [Prof. Dr. Example],
-            table-of-contents: false,
-            list-of-figures: true,
-          )
-          = Section
-          #figure(rect(), caption: [Example])
-          EOF
-
-          typst compile --root . - /tmp/en_fallback.pdf << 'EOF'
-          #import "/lib/lib.typ": bachelor-thesis
-          #show: bachelor-thesis.with(
-            language: "en",
-            title-de: "Deutscher Titel",
-            abstract-en: "English abstract without title-en.",
-            author: "Alice",
-            faculty: "CS",
-            study-course: "CS",
-          )
-          = Intro
-          EOF
+      - name: Upload visual diff report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-report
+          path: tests/output
+          if-no-files-found: ignore
 
       - name: Verify release package generation
         run: |

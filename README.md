@@ -127,3 +127,20 @@ Examples can be found inside of the [templates](https://github.com/LasseRosenow/
 - For Master theses see: [Master thesis example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/master-thesis/src)
 - For reports see: [Report example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/report/src)
 - For exposés see: [Expose example](https://github.com/LasseRosenow/HAW-Hamburg-Typst-Template/tree/main/templates/expose/src)
+
+## Development & Visual Tests
+
+All examples (`examples/*/main.typ`) and edge-case tests (`tests/cases/*.typ`) are covered by pixel-exact visual regression tests using Typst's bundled fonts (`--ignore-system-fonts`):
+
+```bash
+# Run all visual regression tests
+python3 tests/run_tests.py
+
+# Run a single case
+python3 tests/run_tests.py --filter expose
+
+# Accept intentional visual changes by updating reference snapshots
+python3 tests/run_tests.py --update
+```
+
+When a test fails, a side-by-side HTML diff report with highlighted pixel diffs is written to `tests/output/report.html` (and uploaded as a CI artifact on pull requests).
