@@ -3,6 +3,7 @@
 !examples/report/main.pdf
 !examples/bachelor-thesis/main.pdf
 !examples/master-thesis/main.pdf
+!examples/expose/main.pdf
 
 # Output folder for publishing to the Typst Universe
 generated

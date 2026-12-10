@@ -10,7 +10,7 @@ After that it will look different: @cpu.
 
 And for plurals: @cpu:pl.
 
-It is also call it using a different syntax: #gls("cpu") and #glspl("cpu").
+You can also call it using a different syntax: #gls("cpu") and #glspl("cpu").
 
 == How to Use Glossary Entries
 

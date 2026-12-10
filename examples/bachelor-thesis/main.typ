@@ -8,25 +8,17 @@
 #import "glossary.typ": glossary-entry-list
 #register-glossary(glossary-entry-list)
 
-// Take a look at the file `template.typ` in the file panel
-// to customize this template and discover how it works.
 #import "../../lib/lib.typ": appendix, bachelor-thesis, declaration-of-independent-processing
 #show: bachelor-thesis.with(
   language: "en",
 
   title-de: "Antwort auf die endgültige Frage nach dem Leben, dem Universum und dem ganzen Rest",
   keywords-de: ("Leben", "Universum", "Alles"),
-  abstract-de: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae,
-felis. Curabitur dictum gravida mauris. Nam arcu lib
-ero, nonummy eget, consectetuer id, vulputate a, magna.",
+  abstract-de: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna.",
 
   title-en: "Answer to the Ultimate Question of Life, the Universe, and Everything",
-  keywords-en: ("Live", "Universe", "Everything"),
-  abstract-en: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae,
-felis. Curabitur dictum gravida mauris. Nam arcu lib
-ero, nonummy eget, consectetuer id, vulputate a, magna.",
+  keywords-en: ("Life", "Universe", "Everything"),
+  abstract-en: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna.",
 
   author: "The Computer",
   faculty: "Computer Science and Digital Society",

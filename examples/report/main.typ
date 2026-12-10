@@ -8,8 +8,6 @@
 #import "glossary.typ": glossary-entry-list
 #register-glossary(glossary-entry-list)
 
-// Take a look at the file `template.typ` in the file panel
-// to customize this template and discover how it works.
 #import "../../lib/lib.typ": declaration-of-independent-processing, report
 #show: report.with(
   language: "en",

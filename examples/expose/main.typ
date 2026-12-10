@@ -1,5 +1,3 @@
-// Take a look at the file `template.typ` in the file panel
-// to customize this template and discover how it works.
 #import "../../lib/lib.typ": expose
 #show: expose.with(
   language: "en",
