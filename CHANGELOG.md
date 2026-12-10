@@ -2,15 +2,13 @@
 
 ## Unreleased
 
-- Expose `table-of-contents`, `list-of-figures`, `list-of-tables`, and `listings` parameters on `report`, `expose`, `bachelor-thesis`, and `master-thesis`
-- Fix running headers: prevent duplicate header on exposé page 1, show the active chapter on mid-page section starts, keep headers on the final multi-page chapter, and prevent front-matter headers from leaking onto body page 1
-- Fix `show title:` shadowing `std.title` on cover pages (supports formatted content titles and missing title fallbacks) and remove the extra vertical gap on thesis cover page 2
-- Fix abstract page rendering: omit empty `keywords`, apply per-language hyphenation (`set text(lang: ...)`), and handle missing titles gracefully
-- Handle `supervisors: none`/content and empty `faculty` defensively on cover pages
-- Disable hyphenation in headings
-- Fix hard line breaks in the German Declaration of Independent Processing and fix `"Hamburg University of Applied Sciences"` wording in English translations
-- Deduplicate figure/table/listing outline pages and ensure they start on a new page when enabled on reports/exposés
-- Fix typos and abstract line wrapping in examples and starter templates, expand README documentation, fix TOML list serialization in `generate_releases.py`, and add GitHub Actions CI
+- Expose section toggle parameters (`table-of-contents`, `list-of-figures`, `list-of-tables`, `listings`) on all templates
+- Fix running header bugs (exposé page 1, mid-page headings, final chapter)
+- Fix cover page title rule, spacing, and optional field handling
+- Fix abstract page language hyphenation and empty keywords handling
+- Disable heading hyphenation
+- Fix German declaration line breaks and English university name typo
+- Fix typos and formatting in examples, templates, READMEs, and release script
 
 ## 0.12.0
 
