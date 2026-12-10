@@ -13,6 +13,17 @@
   supervisors: (),
   submission-date: none,
 ) = {
+  // Normalize supervisors into an array so none, strings, content, and arrays all work
+  let supervisor-list = if supervisors == none or supervisors == "" {
+    ()
+  } else if type(supervisors) == array {
+    supervisors
+  } else {
+    (supervisors,)
+  }
+
+  let has-faculty = faculty != none and faculty != ""
+
   // Set the document's basic properties.
   set page(
     margin: (left: 0mm, right: 0mm, top: 0mm, bottom: 0mm),
@@ -29,7 +40,7 @@
   )
 
   // Title etc.
-  show title: set text(size: 31pt, weight: 500)
+  show std.title: set text(size: 31pt, weight: 500)
   pad(
     left: 57mm,
     top: 66mm,
@@ -56,7 +67,9 @@
       line(start: (0pt, 0pt), length: 30pt, stroke: 1mm),
       v(12mm),
       // Faculty
-      text(translations.faculty-of + " " + faculty, size: 10pt, weight: "bold"),
+      if has-faculty {
+        text(translations.faculty-of + " " + faculty, size: 10pt, weight: "bold")
+      },
     ),
   )
 
@@ -98,19 +111,15 @@
         },
 
         // Supervision
-        if supervisors.len() > 0 and type(supervisors) != array {
-          text(
-            translations.supervising-examiner + ": " + text(supervisors),
-          )
-        } else if supervisors.len() > 0 {
+        if supervisor-list.len() > 0 {
           stack(
             text(
-              translations.supervising-examiner + ": " + text(supervisors.first()),
+              translations.supervising-examiner + ": " + text(supervisor-list.first()),
             ),
-            if supervisors.len() > 1 {
+            if supervisor-list.len() > 1 {
               v(10pt)
               text(
-                translations.second-examiner + ": " + text(supervisors.at(1)),
+                translations.second-examiner + ": " + text(supervisor-list.at(1)),
               )
             },
           )
@@ -143,7 +152,7 @@
         center,
         par(
           leading: 13pt,
-          text(title, size: 18pt),
+          text(title, size: 31pt, weight: 500),
         ),
       ),
       v(22mm),
@@ -155,33 +164,34 @@
       // Content
       stack(
         spacing: 3mm,
-        if is-bachelor-thesis {
-          text(translations.bachelor-thesis-submitted-for-examination-in-bachelors-degree)
+        ..if is-bachelor-thesis {
+          (text(translations.bachelor-thesis-submitted-for-examination-in-bachelors-degree),)
+        } else if is-master-thesis {
+          (text(translations.master-thesis-submitted-for-examination-in-masters-degree),)
         },
-        if is-master-thesis {
-          text(translations.master-thesis-submitted-for-examination-in-masters-degree)
+        ..if study-course != none and study-course != "" {
+          (text(translations.in-the-study-course + " " + text(study-course, style: "italic")),)
         },
-        text(translations.in-the-study-course + " " + text(study-course, style: "italic")),
-        text(translations.at-the-faculty-of + " " + faculty),
+        ..if has-faculty {
+          (text(translations.at-the-faculty-of + " " + faculty),)
+        },
         text(translations.at-university-of-applied-science-hamburg),
       ),
 
-      v(4mm),
-      line(start: (0pt, 0pt), length: 25pt, stroke: 1mm),
-      v(4mm),
-
       // Supervision
-      if supervisors.len() > 0 {
-        if type(supervisors) != array {
-          text(translations.supervising-examiner + ": " + text(supervisors, weight: "bold"), size: 10pt)
-        } else {
-          text(translations.supervising-examiner + ": " + text(supervisors.first(), weight: "bold"), size: 10pt)
-
-          if supervisors.len() > 1 {
-            linebreak()
-            text(translations.second-examiner + ": " + text(supervisors.at(1), weight: "bold"), size: 10pt)
-          }
-        }
+      if supervisor-list.len() > 0 {
+        stack(
+          v(4mm),
+          line(start: (0pt, 0pt), length: 25pt, stroke: 1mm),
+          v(4mm),
+          {
+            text(translations.supervising-examiner + ": " + text(supervisor-list.first(), weight: "bold"), size: 10pt)
+            if supervisor-list.len() > 1 {
+              linebreak()
+              text(translations.second-examiner + ": " + text(supervisor-list.at(1), weight: "bold"), size: 10pt)
+            }
+          },
+        )
       },
 
       // Submission date

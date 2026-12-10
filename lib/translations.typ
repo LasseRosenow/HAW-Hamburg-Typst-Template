@@ -69,7 +69,7 @@
     de: "der Fakultät",
   ),
   at-university-of-applied-science-hamburg: value(
-    en: "at University of Applied Science Hamburg",
+    en: "at Hamburg University of Applied Sciences",
     de: "der Hochschule für Angewandte Wissenschaften Hamburg",
   ),
   supervising-examiner: value(
@@ -110,14 +110,9 @@
 I accept full responsibility for the use of any machine-generated passages included by me, and I bear responsibility for any erroneous or distorted content, incorrect references, breaches of data protection or copyright law, or plagiarism produced by the AI.
 
 I am aware that untruthful statements may be treated as an attempt at deception.",
-    de: "Hiermit versichere ich, dass ich die vorliegende Arbeit in allen Teilen selbstständig angefertigt und keine anderen als die in der Arbeit angegebenen Quellen und Hilfsmittel
-benutzt habe. Die in meiner Arbeit verwendeten KI-basierten Hilfsmittel habe ich (ggf.
-mit Produktnamen) angegeben.
+    de: "Hiermit versichere ich, dass ich die vorliegende Arbeit in allen Teilen selbstständig angefertigt und keine anderen als die in der Arbeit angegebenen Quellen und Hilfsmittel benutzt habe. Die in meiner Arbeit verwendeten KI-basierten Hilfsmittel habe ich (ggf. mit Produktnamen) angegeben.
 
-Ich verantworte die Übernahme jeglicher von mir verwendeter maschinell generierter
-Passagen vollumfänglich selbst und trage die Verantwortung für eventuell durch die KI
-generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das
-Datenschutz- und Urheberrecht oder Plagiate.
+Ich verantworte die Übernahme jeglicher von mir verwendeter maschinell generierter Passagen vollumfänglich selbst und trage die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate.
 
 Mir ist bewusst, dass wahrheitswidrige Angaben als Täuschungsversuch behandelt werden können.",
   ),

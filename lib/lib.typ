@@ -36,6 +36,10 @@
   submission-date: none,
   before-content: none,
   after-content: none,
+  table-of-contents: true,
+  list-of-figures: false,
+  list-of-tables: false,
+  listings: false,
   body,
 ) = {
   import "template.typ": template
@@ -65,10 +69,10 @@
     after-content: after-content,
     body,
 
-    table-of-contents: true,
-    list-of-figures: false,
-    list-of-tables: false,
-    listings: false,
+    table-of-contents: table-of-contents,
+    list-of-figures: list-of-figures,
+    list-of-tables: list-of-tables,
+    listings: listings,
   )
 }
 
@@ -82,6 +86,10 @@
   submission-date: none,
   before-content: none,
   after-content: none,
+  table-of-contents: true,
+  list-of-figures: false,
+  list-of-tables: false,
+  listings: false,
   body,
 ) = {
   import "template.typ": template
@@ -111,10 +119,10 @@
     after-content: after-content,
     body,
 
-    table-of-contents: true,
-    list-of-figures: false,
-    list-of-tables: false,
-    listings: false,
+    table-of-contents: table-of-contents,
+    list-of-figures: list-of-figures,
+    list-of-tables: list-of-tables,
+    listings: listings,
   )
 }
 
@@ -133,6 +141,10 @@
   submission-date: none,
   before-content: none,
   after-content: none,
+  table-of-contents: true,
+  list-of-figures: true,
+  list-of-tables: true,
+  listings: true,
   body,
 ) = {
   import "template.typ": template
@@ -162,10 +174,10 @@
     after-content: after-content,
     body,
 
-    table-of-contents: true,
-    list-of-figures: true,
-    list-of-tables: true,
-    listings: true,
+    table-of-contents: table-of-contents,
+    list-of-figures: list-of-figures,
+    list-of-tables: list-of-tables,
+    listings: listings,
   )
 }
 
@@ -184,6 +196,10 @@
   submission-date: none,
   before-content: none,
   after-content: none,
+  table-of-contents: true,
+  list-of-figures: true,
+  list-of-tables: true,
+  listings: true,
   body,
 ) = {
   import "template.typ": template
@@ -213,9 +229,9 @@
     after-content: after-content,
     body,
 
-    table-of-contents: true,
-    list-of-figures: true,
-    list-of-tables: true,
-    listings: true,
+    table-of-contents: table-of-contents,
+    list-of-figures: list-of-figures,
+    list-of-tables: list-of-tables,
+    listings: listings,
   )
 }

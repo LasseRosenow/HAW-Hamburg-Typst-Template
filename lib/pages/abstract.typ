@@ -9,20 +9,32 @@
     text(title, weight: "bold")
   }
 
+  set text(lang: language)
   set par(justify: true)
+
+  let has-keywords = (
+    keywords != none
+      and (
+        (type(keywords) == array and keywords.len() > 0)
+          or (type(keywords) != array and keywords != "")
+      )
+  )
 
   stack(
     custom_title(author),
 
     v(9mm),
 
-    custom_title(if language == "en" { "Title of thesis" } else { "Thema der Arbeit" }),
-    v(6mm),
-    text(title),
+    if title != none and title != "" {
+      stack(
+        custom_title(if language == "en" { "Title of thesis" } else { "Thema der Arbeit" }),
+        v(6mm),
+        text(title),
+        v(9mm),
+      )
+    },
 
-    v(9mm),
-
-    if (keywords != none or (type(keywords) == array and keywords.len > 0)) {
+    if has-keywords {
       stack(
         custom_title(if language == "en" { "Keywords" } else { "Stichworte" }),
         v(6mm),

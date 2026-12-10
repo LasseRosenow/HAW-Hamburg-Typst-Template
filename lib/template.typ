@@ -32,15 +32,13 @@
   let THESIS_HEADING_EXTRA_TOP_MARGIN = 70pt
   let PAGE_MARGIN_TOP = 37mm
 
-  let title = title-de
-  if language == "en" {
-    title = title-en
+  let title = if language == "en" {
+    if title-en != none { title-en } else if title-de != none { title-de } else { "" }
+  } else {
+    if title-de != none and title-de != "" { title-de } else if title-en != none { title-en } else { "" }
   }
 
-  let keywords = keywords-de
-  if language == "en" {
-    keywords = keywords-en
-  }
+  let keywords = if language == "en" { keywords-en } else { keywords-de }
 
   // Set the document's basic properties.
   set document(
@@ -56,34 +54,32 @@
     binding: left,
     header-ascent: 24pt,
     header: context {
-      let selector_before = selector(heading.where(level: 1)).before(here())
-      let headings_before = query(selector_before)
+      let current-page = here().page()
+      let headings-on-page = query(heading.where(level: 1)).filter(h => h.location().page() == current-page)
 
-      if headings_before.len() == 0 {
-        return
-      }
-
-      let selector_after = selector(heading.where(level: 1)).after(here())
-      let headings_after = query(selector_after)
-
-      if headings_after.len() == 0 {
-        return
-      }
-
-      let heading_before = headings_before.last()
-      let heading_after = headings_after.first()
-      let heading = heading_before
-
-      if heading_after.location().page() == here().page() {
-        if (
-          heading_after.location().position().y == (THESIS_HEADING_EXTRA_TOP_MARGIN + PAGE_MARGIN_TOP)
-            or heading_after.location().position().y == PAGE_MARGIN_TOP
-        ) {
+      if headings-on-page.len() > 0 {
+        if is-thesis {
           return
-        } else {
-          heading = heading_after
+        }
+        if headings-on-page.first().location().position().y <= PAGE_MARGIN_TOP + 2pt {
+          return
         }
       }
+
+      let headings-before = query(selector(heading.where(level: 1)).before(here()))
+      let body-start = query(<haw-body-start>)
+      if body-start.len() > 0 {
+        let body-start-page = body-start.first().location().page()
+        if current-page >= body-start-page {
+          headings-before = headings-before.filter(h => h.location().page() >= body-start-page)
+        }
+      }
+
+      if headings-before.len() == 0 {
+        return
+      }
+
+      let heading = headings-before.last()
 
       set text(size: 11.5pt)
       grid(
@@ -108,61 +104,32 @@
   show figure.where(kind: table): set figure.caption(position: top)
 
   // Heading Configuration
-  let font_size = 10pt
-  let top_margin = 0pt
-  let bottom_margin = 0pt
+  show heading: set text(hyphenate: false)
 
   // Level 1 Headings
-  if is-thesis {
-    font_size = 21pt
-    top_margin = 25pt
-    bottom_margin = 45pt
-  } else {
-    font_size = 18pt
-    top_margin = 30pt
-    bottom_margin = 25pt
-  }
-
-  show heading.where(level: 1): set block(above: top_margin, below: bottom_margin)
-  show heading.where(level: 1): set text(size: font_size, weight: 600)
+  show heading.where(level: 1): set block(
+    above: if is-thesis { 25pt } else { 30pt },
+    below: if is-thesis { 45pt } else { 25pt },
+  )
+  show heading.where(level: 1): set text(
+    size: if is-thesis { 21pt } else { 18pt },
+    weight: 600,
+  )
   show heading.where(level: 1): it => {
     if is-thesis {
-      // New page if configured
       pagebreak(weak: true)
       v(THESIS_HEADING_EXTRA_TOP_MARGIN)
-      it
-    } else {
-      it
     }
+    it
   }
 
   // Level 2 Headings
-  if is-thesis {
-    font_size = 14pt
-    top_margin = 30pt
-    bottom_margin = 25pt
-  } else {
-    font_size = 13pt
-    top_margin = 30pt
-    bottom_margin = 25pt
-  }
-
-  show heading.where(level: 2): set block(above: top_margin, below: bottom_margin)
-  show heading.where(level: 2): set text(size: font_size)
+  show heading.where(level: 2): set block(above: 30pt, below: 25pt)
+  show heading.where(level: 2): set text(size: if is-thesis { 14pt } else { 13pt })
 
   // Level 3 Headings
-  if is-thesis {
-    font_size = 11pt
-    top_margin = 20pt
-    bottom_margin = 15pt
-  } else {
-    font_size = 11pt
-    top_margin = 20pt
-    bottom_margin = 15pt
-  }
-
-  show heading.where(level: 3): set block(above: top_margin, below: bottom_margin)
-  show heading.where(level: 3): set text(size: font_size)
+  show heading.where(level: 3): set block(above: 20pt, below: 15pt)
+  show heading.where(level: 3): set text(size: 11pt)
 
   // Cover
   import "pages/cover.typ": cover_page
@@ -202,26 +169,33 @@
   let pages = if language == "en" { (page-en, page-de) } else { (page-de, page-en) }
 
   // Skip a language if its abstract was not provided.
-  pages.filter(p => p.abstract != none).map(p => abstract_page(..p)).join(v(10mm))
+  pages
+    .filter(p => p.abstract != none)
+    .map(p => abstract_page(
+      ..p,
+      title: if p.title != none { p.title } else { title },
+    ))
+    .join(v(10mm))
 
   // Table of contents.
   if table-of-contents {
     include "pages/outline.typ"
   }
 
-  // List of Figures
+  // List of Figures, List of Tables, Listings
+  import "pages/figure_list.typ": figure_list
+  import "translations.typ": translations
+
   if list-of-figures {
-    include "pages/list_of_figures.typ"
+    figure_list(image, translations.list-of-figures)
   }
 
-  // List of Tables
   if list-of-tables {
-    include "pages/list_of_tables.typ"
+    figure_list(table, translations.list-of-tables)
   }
 
-  // Listings
   if listings {
-    include "pages/listings.typ"
+    figure_list(raw, translations.listings)
   }
 
   // Include before-content pages
@@ -232,19 +206,25 @@
     // Reset page numbering and set it to numbers
     set page(numbering: "1")
     counter(page).update(1)
+    [#metadata("body-start") <haw-body-start>]
 
     set par(justify: true)
 
     // Keywords are expose only, as it has no abstract page
     if is-expose and keywords != none {
-      import "translations.typ": translations
-      let keywords-text = if type(keywords) == array {
-        keywords.join(", ")
-      } else {
-        keywords
+      let has-keywords = (
+        (type(keywords) == array and keywords.len() > 0)
+          or (type(keywords) != array and keywords != "")
+      )
+      if has-keywords {
+        let keywords-text = if type(keywords) == array {
+          keywords.join(", ")
+        } else {
+          keywords
+        }
+        text(translations.keywords + ": " + keywords-text, weight: "bold")
+        v(5mm)
       }
-      text(translations.keywords + ": " + keywords-text, weight: "bold")
-      v(5mm)
     }
 
     body
