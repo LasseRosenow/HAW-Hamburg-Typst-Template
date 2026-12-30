@@ -4,7 +4,7 @@ Instructions for AI coding agents working on this repository.
 
 ## Repository Structure
 
-- `lib/` — Core `@preview/haw-hamburg` Typst package (`lib.typ`, `template.typ`, `translations.typ`, `pages/`, `assets/`).
+- `lib/` — Core `@preview/haw-hamburg` Typst package (`lib.typ`, `template.typ`, `translations.typ`, `figures.typ`, `utils.typ`, `pages/`, `assets/`).
 - `templates/` — Dedicated Typst Universe starter packages (`bachelor-thesis`, `master-thesis`, `report`, `expose`) that re-export from `@preview/haw-hamburg`.
 - `examples/` — Local example documents importing `../../lib/lib.typ` directly, plus committed reference PDFs (`examples/*/main.pdf`).
 - `typst.toml` — Shared package metadata merged into every package by `generate_releases.py`.
@@ -12,7 +12,7 @@ Instructions for AI coding agents working on this repository.
 
 ## Core Rules
 
-1. **Match the HAW Hamburg LaTeX templates.** Layout, cover geometry, typography, and wording follow the official HAW Hamburg Informatik LaTeX templates (`template-latex_std` and `template-latex_termpaper`). Do not make unrequested cosmetic redesigns or alter cover placement/margins without verifying against the LaTeX reference.
+1. **Match the HAW Hamburg LaTeX templates.** Layout, cover geometry, typography, and wording follow the official HAW Hamburg Informatik LaTeX templates (`template-latex_std` and `template-latex_termpaper`), available at https://thomas-lehmann.inf.haw-hamburg.de/batemplate/. Do not make unrequested cosmetic redesigns or alter cover placement/margins without verifying against the LaTeX reference.
 2. **Keep diffs minimal and focused.** Solve only the stated issue. Do not bundle unrelated refactors, formatting sweeps, speculative helpers, or unused parameters.
 3. **Zero external dependencies in `lib/`.** Do not add `@preview/...` imports to `lib/`. Starter-only packages like `glossarium` belong in `templates/*/src/dependencies.typ` and `examples/*/dependencies.typ`.
 4. **Stay bilingual (`en` and `de`).** Every user-facing string in `lib/` must support both English and German via `lib/translations.typ` and avoid hard line breaks inside paragraph strings.

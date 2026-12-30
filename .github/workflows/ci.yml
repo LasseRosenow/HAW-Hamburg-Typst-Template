@@ -26,6 +26,9 @@ jobs:
           path: tests/output
           if-no-files-found: ignore
 
+      - name: Verify PDF accessibility (PDF/UA-1)
+        run: typst compile --root . --ignore-system-fonts --pdf-standard ua-1 tests/cases/thesis-elements.typ /tmp/ua.pdf
+
       - name: Verify release package generation
         run: |
           python3 generate_releases.py
@@ -36,3 +39,11 @@ jobs:
                   tomllib.load(f)
               print("Valid TOML:", path)
           '
+
+      - name: Compile starter templates against the generated packages
+        run: |
+          mkdir packages
+          ln -s ../generated packages/preview
+          for dir in templates/*/; do
+            typst compile --package-path packages "${dir}src/main.typ" /tmp/starter.pdf
+          done

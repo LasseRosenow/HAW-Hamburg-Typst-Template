@@ -1,3 +1,18 @@
+#import "figures.typ": number-figures-per-chapter
+#import "pages/abstract.typ": abstract_page
+#import "pages/cover.typ": cover_page
+#import "pages/figure_list.typ": figure_list
+#import "translations.typ": languages, translate
+#import "utils.typ": as-array, is-set
+
+// Applies a heading style to all headings of the given level.
+#let style-headings(level, style, body) = {
+  show heading.where(level: level): set text(size: style.size)
+  show heading.where(level: level): set par(leading: style.leading)
+  show heading.where(level: level): set block(above: style.above, below: style.below)
+  body
+}
+
 #let template(
   is-thesis: true,
   is-master-thesis: false,
@@ -32,20 +47,35 @@
   let THESIS_HEADING_EXTRA_TOP_MARGIN = 70pt
   let PAGE_MARGIN_TOP = 37mm
 
-  let title = if language == "en" {
-    if title-en != none { title-en } else if title-de != none { title-de } else { "" }
-  } else {
-    if title-de != none and title-de != "" { title-de } else if title-en != none { title-en } else { "" }
-  }
+  // Same distance between paragraphs as `parskip=half` in LaTeX
+  let PARAGRAPH_SPACING = 17.2pt
+
+  assert(
+    language in languages,
+    message: "unsupported language " + repr(language) + ", expected one of " + languages.map(repr).join(", "),
+  )
+  assert(
+    as-array(supervisors).len() <= 2,
+    message: "expected at most two supervisors, found " + str(as-array(supervisors).len()),
+  )
+  let translations = translate(language)
+
+  // Fall back to the title of the other language if one is missing
+  let titles = if language == "en" { (title-en, title-de) } else { (title-de, title-en) }
+  let title = titles.filter(is-set).at(0, default: "")
 
   let keywords = if language == "en" { keywords-en } else { keywords-de }
 
+  let authors = as-array(author)
+  let author = authors.join(", ", default: "")
+
   // Set the document's basic properties.
   set document(
-    author: author,
+    author: authors,
     title: title,
     date: submission-date,
-    keywords: if keywords == none { () } else { keywords },
+    // PDF metadata only supports plain strings
+    keywords: as-array(keywords).filter(keyword => type(keyword) == str),
   )
   set page(
     margin: (left: 31.5mm, right: 31.5mm, top: PAGE_MARGIN_TOP, bottom: 56mm),
@@ -81,40 +111,73 @@
 
       let heading = headings-before.last()
 
-      set text(size: 11.5pt)
       grid(
         rows: 2,
         gutter: 5pt,
         if heading.numbering != none {
-          emph(counter(heading.func()).display(at: heading.location()) + [ ] + heading.body)
+          emph(counter(heading.func()).display(at: heading.location()) + h(0.5em) + heading.body)
         } else {
           emph(heading.body)
         },
-        line(length: 100%, stroke: 0.7pt),
+        line(length: 100%, stroke: 0.4pt),
       )
     },
   )
-  set par(leading: 9pt)
+  set par(leading: 9pt, spacing: PARAGRAPH_SPACING)
   set text(font: "New Computer Modern", lang: language, size: 10.85pt)
   set heading(
     numbering: "1.1",
   )
 
-  // Table figure configuration
+  // List configuration
+  set list(indent: 16.4pt, spacing: PARAGRAPH_SPACING)
+  set enum(indent: 13.6pt, spacing: PARAGRAPH_SPACING)
+  set terms(spacing: PARAGRAPH_SPACING)
+  // Lists have a bit more space around them, but not nested ones
+  let lists = selector.or(list, enum, terms)
+  show lists: set block(spacing: 20.2pt)
+  show lists: it => {
+    show lists: set block(spacing: PARAGRAPH_SPACING)
+    it
+  }
+
+  // Figure configuration
   show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind: raw): set block(breakable: true)
+  set figure(gap: 12.2pt)
+  show figure.where(kind: table): set figure(gap: 5pt)
+  show figure.where(placement: none): it => {
+    if it.caption == none {
+      return it
+    }
+    // The side with the caption gets more space
+    let (above, below) = if it.kind == table { (26pt, 18pt) } else { (13.8pt, 23pt) }
+    block(above: above, below: below, it)
+  }
 
-  // Heading Configuration
+  // Bibliography configuration
+  set bibliography(title: if is-thesis { translations.bibliography } else { translations.references })
+
+  // Heading configuration
+  // The styles are named after and measured from the headings of the LaTeX templates.
+  // Theses are based on `scrreprt`, reports and exposés on `scrartcl`, which has no chapters.
+  let chapter = (size: 20.7pt, leading: 16pt, above: 25pt, below: 45.5pt)
+  let section = (size: 14.4pt, leading: 12pt, above: 36.5pt, below: 28pt)
+  let subsection = (size: 12pt, leading: 9pt, above: 32pt, below: 24pt)
+  let subsubsection = (size: 10.9pt, leading: 9pt, above: 32pt, below: 24pt)
+  let (level-1, level-2, level-3, level-4) = if is-thesis {
+    (chapter, section, subsection, subsubsection)
+  } else {
+    (section, subsection, subsubsection, subsubsection)
+  }
+
   show heading: set text(hyphenate: false)
+  show heading: set par(justify: false)
+  show: style-headings.with(1, level-1)
+  show: style-headings.with(2, level-2)
+  show: style-headings.with(3, level-3)
+  show: style-headings.with(4, level-4)
 
-  // Level 1 Headings
-  show heading.where(level: 1): set block(
-    above: if is-thesis { 25pt } else { 30pt },
-    below: if is-thesis { 45pt } else { 25pt },
-  )
-  show heading.where(level: 1): set text(
-    size: if is-thesis { 21pt } else { 18pt },
-    weight: 600,
-  )
   show heading.where(level: 1): it => {
     if is-thesis {
       pagebreak(weak: true)
@@ -122,17 +185,15 @@
     }
     it
   }
+  show heading.where(level: 1): set heading(supplement: translations.chapter) if is-thesis
 
-  // Level 2 Headings
-  show heading.where(level: 2): set block(above: 30pt, below: 25pt)
-  show heading.where(level: 2): set text(size: if is-thesis { 14pt } else { 13pt })
-
-  // Level 3 Headings
-  show heading.where(level: 3): set block(above: 20pt, below: 15pt)
-  show heading.where(level: 3): set text(size: 11pt)
+  show: body => if is-thesis {
+    number-figures-per-chapter("1.1", body)
+  } else {
+    body
+  }
 
   // Cover
-  import "pages/cover.typ": cover_page
   cover_page(
     is-thesis: is-thesis,
     is-master-thesis: is-master-thesis,
@@ -140,6 +201,7 @@
     is-report: is-report,
     is-expose: is-expose,
 
+    language: language,
     title: title,
     author: author,
     faculty: faculty,
@@ -149,7 +211,6 @@
   )
 
   // Abstract
-  import "pages/abstract.typ": abstract_page
   let page-de = (
     language: "de",
     author: author,
@@ -168,14 +229,15 @@
   // Show both languages, the document language first.
   let pages = if language == "en" { (page-en, page-de) } else { (page-de, page-en) }
 
-  // Skip a language if its abstract was not provided.
+  // Skip a language if its abstract is `none` or nothing was provided for it.
+  // An empty abstract still shows the title and keywords.
   pages
-    .filter(p => p.abstract != none)
+    .filter(p => p.abstract != none and (p.title, p.keywords, p.abstract).any(is-set))
     .map(p => abstract_page(
       ..p,
-      title: if p.title != none { p.title } else { title },
+      title: if is-set(p.title) { p.title } else { title },
     ))
-    .join(v(10mm))
+    .join(v(20.5pt))
 
   // Table of contents.
   if table-of-contents {
@@ -183,9 +245,6 @@
   }
 
   // List of Figures, List of Tables, Listings
-  import "pages/figure_list.typ": figure_list
-  import "translations.typ": translations
-
   if list-of-figures {
     figure_list(image, translations.list-of-figures)
   }
@@ -211,20 +270,9 @@
     set par(justify: true)
 
     // Keywords are expose only, as it has no abstract page
-    if is-expose and keywords != none {
-      let has-keywords = (
-        (type(keywords) == array and keywords.len() > 0)
-          or (type(keywords) != array and keywords != "")
-      )
-      if has-keywords {
-        let keywords-text = if type(keywords) == array {
-          keywords.join(", ")
-        } else {
-          keywords
-        }
-        text(translations.keywords + ": " + keywords-text, weight: "bold")
-        v(5mm)
-      }
+    if is-expose and is-set(keywords) {
+      text(translations.keywords + ": " + as-array(keywords).join(", "), weight: "bold")
+      parbreak()
     }
 
     body

@@ -1,4 +1,5 @@
-#import "../translations.typ": translations
+#import "../translations.typ": translate
+#import "../utils.typ": as-array, is-set
 
 #let cover_page(
   is-thesis: true,
@@ -6,6 +7,7 @@
   is-bachelor-thesis: true,
   is-report: false,
   is-expose: false,
+  language: "en",
   title: "",
   author: "",
   faculty: "",
@@ -13,16 +15,9 @@
   supervisors: (),
   submission-date: none,
 ) = {
-  // Normalize supervisors into an array so none, strings, content, and arrays all work
-  let supervisor-list = if supervisors == none or supervisors == "" {
-    ()
-  } else if type(supervisors) == array {
-    supervisors
-  } else {
-    (supervisors,)
-  }
-
-  let has-faculty = faculty != none and faculty != ""
+  let translations = translate(language)
+  let supervisor-list = as-array(supervisors)
+  let has-faculty = is-set(faculty)
 
   // Set the document's basic properties.
   set page(
@@ -150,10 +145,12 @@
       // Title
       align(
         center,
-        par(
-          leading: 13pt,
-          text(title, size: 31pt, weight: 500),
-        ),
+        // Like in LaTeX, long titles are set smaller. This keeps the title page on a single page.
+        layout(area => {
+          let title-at(size) = par(leading: 13pt, text(title, size: size, weight: 500))
+          let fits(size) = measure(width: area.width, title-at(size)).height <= 70mm
+          title-at((31pt, 24pt, 18pt).find(size => size == 18pt or fits(size)))
+        }),
       ),
       v(22mm),
     )
@@ -169,7 +166,7 @@
         } else if is-master-thesis {
           (text(translations.master-thesis-submitted-for-examination-in-masters-degree),)
         },
-        ..if study-course != none and study-course != "" {
+        ..if is-set(study-course) {
           (text(translations.in-the-study-course + " " + text(study-course, style: "italic")),)
         },
         ..if has-faculty {
