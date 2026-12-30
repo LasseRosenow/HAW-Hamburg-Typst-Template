@@ -108,7 +108,7 @@
   ),
   declaration-of-independent-processing: (
     en: "Declaration of Independent Processing",
-    de: "Erklärung zur selbstständigen Bearbeitung",
+    de: "Erklärung zur selbständigen Bearbeitung",
   ),
   declaration-of-independent-processing-content: (
     en: "I hereby declare that I have written this work independently in all its parts and have used no sources or aids other than those stated in the work. I have declared the AI-based tools used in my work (including product names where applicable).

@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Warning:** Existing documents will reflow, so check your page breaks and page count after updating
-- Match spacing, headings and wording of the current HAW LaTeX templates
+- Match spacing, headings, running headers and wording of the current HAW LaTeX templates
 - Number figures, tables and listings per chapter in theses (e.g. `Figure 2.1`)
 - Support multiple authors by passing an array to `author`
 - Fix long listings and titles running off the page
