@@ -1,6 +1,8 @@
-#import "../translations.typ": translations
+#import "../translations.typ": translate
 
-#{
+#context {
+  let translations = translate(text.lang)
+
   pagebreak(weak: true)
 
   heading(
@@ -10,7 +12,7 @@
     translations.declaration-of-independent-processing,
   )
 
-  text(translations.declaration-of-independent-processing-content)
+  translations.declaration-of-independent-processing-content.split("\n\n").join(parbreak())
 
   v(40pt)
 

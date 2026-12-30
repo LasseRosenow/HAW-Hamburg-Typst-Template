@@ -89,6 +89,7 @@ All template functions (`report`, `expose`, `bachelor-thesis`, `master-thesis`) 
 
 | Parameter | Default | Description |
 | --- | --- | --- |
+| `author` | `""` | Name of the author or an array of names for group work. |
 | `supervisors` | `()` | Single examiner string/content or an array of up to two examiners. |
 | `submission-date` | `none` | `datetime` printed on the cover / title page and stored in PDF metadata. |
 | `before-content` | `none` | Content inserted after the front-matter lists and before page 1 (e.g. list of abbreviations). |
@@ -97,6 +98,8 @@ All template functions (`report`, `expose`, `bachelor-thesis`, `master-thesis`) 
 | `list-of-figures` | `true` (theses) / `false` (report, exposé) | Toggle the list of figures (only shown if figures exist). |
 | `list-of-tables` | `true` (theses) / `false` (report, exposé) | Toggle the list of tables (only shown if tables exist). |
 | `listings` | `true` (theses) / `false` (report, exposé) | Toggle the list of code listings (only shown if raw figures exist). |
+
+Like in the LaTeX templates, figures, tables and listings are numbered per chapter in theses (`Figure 2.1`) and continuously in reports and exposés (`Figure 1`).
 
 Additional exported helpers:
 

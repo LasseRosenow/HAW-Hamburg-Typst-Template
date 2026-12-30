@@ -3,28 +3,14 @@
 }
 
 #let appendix(body) = {
-  import "translations.typ": translations
+  import "figures.typ": number-figures-per-chapter
+  import "translations.typ": translate
 
-  set heading(numbering: "A.1", supplement: translations.appendix)
+  set heading(numbering: "A.1")
+  show heading: set heading(supplement: context translate(text.lang).appendix)
   counter(heading).update(0)
 
-  // Reset figure counters per appendix chapter and number them as A.1, A.2, ...
-  show heading.where(level: 1): it => {
-    for kind in (image, table, raw) {
-      counter(figure.where(kind: kind)).update(0)
-    }
-    it
-  }
-  set figure(numbering: n => {
-    let chapter = counter(heading).get().first()
-    if chapter > 0 {
-      numbering("A.1", chapter, n)
-    } else {
-      numbering("1", n)
-    }
-  })
-
-  body
+  number-figures-per-chapter("A.1", body)
 }
 
 #let report(

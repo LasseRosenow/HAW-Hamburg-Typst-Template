@@ -4,7 +4,7 @@ Instructions for AI coding agents working on this repository.
 
 ## Repository Structure
 
-- `lib/` — Core `@preview/haw-hamburg` Typst package (`lib.typ`, `template.typ`, `translations.typ`, `pages/`, `assets/`).
+- `lib/` — Core `@preview/haw-hamburg` Typst package (`lib.typ`, `template.typ`, `translations.typ`, `figures.typ`, `utils.typ`, `pages/`, `assets/`).
 - `templates/` — Dedicated Typst Universe starter packages (`bachelor-thesis`, `master-thesis`, `report`, `expose`) that re-export from `@preview/haw-hamburg`.
 - `examples/` — Local example documents importing `../../lib/lib.typ` directly, plus committed reference PDFs (`examples/*/main.pdf`).
 - `typst.toml` — Shared package metadata merged into every package by `generate_releases.py`.

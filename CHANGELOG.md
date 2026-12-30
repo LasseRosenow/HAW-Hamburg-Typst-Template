@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Match paragraph, list, figure, heading and table of contents spacing and heading sizes of the HAW LaTeX templates
+- Number figures, tables and listings per chapter in theses (e.g. `Figure 2.1`) and list them without the `Figure` prefix
+- Use `Chapter` / `Kapitel` when referencing chapters in theses
+- Use `Literaturverzeichnis` (theses) and `References` / `Literatur` (reports and exposés) as bibliography title
+- Support multiple authors by passing an array to `author`
+- Allow long listings to break across pages instead of being cut off
+- Shrink long titles so the thesis title page always fits on one page
+- Fix stretched word spacing in multi-line headings
+- Fix empty PDF bookmarks for localized headings, which also prevented PDF/UA export
+- Fix figure numbering in appendices with unnumbered headings or custom figure kinds
+- Fix missing title when only the other language is set and hide the heading of an empty abstract
+- Show clear errors for unsupported languages and more than two supervisors
+
 ## 0.13.0
 
 - Expose section toggle parameters (`table-of-contents`, `list-of-figures`, `list-of-tables`, `listings`) on all templates
