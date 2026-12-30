@@ -32,7 +32,7 @@
   ),
   keywords: (
     en: "Keywords",
-    de: "Stichworte",
+    de: "Stichwörter",
   ),
   faculty-of: (
     en: "Faculty of",
@@ -67,7 +67,7 @@
     de: "Zweitgutachter",
   ),
   title-of-thesis: (
-    en: "Title of thesis",
+    en: "Title of Thesis",
     de: "Thema der Arbeit",
   ),
   abstract: (

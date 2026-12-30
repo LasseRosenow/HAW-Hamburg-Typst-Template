@@ -133,18 +133,25 @@
   set list(indent: 16.4pt, spacing: PARAGRAPH_SPACING)
   set enum(indent: 13.6pt, spacing: PARAGRAPH_SPACING)
   set terms(spacing: PARAGRAPH_SPACING)
+  // Lists have a bit more space around them, but not nested ones
+  let lists = selector.or(list, enum, terms)
+  show lists: set block(spacing: 20.2pt)
+  show lists: it => {
+    show lists: set block(spacing: PARAGRAPH_SPACING)
+    it
+  }
 
   // Figure configuration
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: raw): set block(breakable: true)
-  set figure(gap: 16pt)
+  set figure(gap: 12.2pt)
   show figure.where(kind: table): set figure(gap: 5pt)
   show figure.where(placement: none): it => {
     if it.caption == none {
       return it
     }
     // The side with the caption gets more space
-    let (above, below) = if it.kind == table { (25pt, 18pt) } else { (PARAGRAPH_SPACING, 23pt) }
+    let (above, below) = if it.kind == table { (26pt, 18pt) } else { (13.8pt, 23pt) }
     block(above: above, below: below, it)
   }
 
@@ -230,7 +237,7 @@
       ..p,
       title: if is-set(p.title) { p.title } else { title },
     ))
-    .join(v(10mm))
+    .join(v(20.5pt))
 
   // Table of contents.
   if table-of-contents {
@@ -265,7 +272,7 @@
     // Keywords are expose only, as it has no abstract page
     if is-expose and is-set(keywords) {
       text(translations.keywords + ": " + as-array(keywords).join(", "), weight: "bold")
-      v(5mm)
+      parbreak()
     }
 
     body
