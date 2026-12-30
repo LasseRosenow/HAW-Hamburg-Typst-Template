@@ -104,7 +104,7 @@ Like in the LaTeX templates, figures, tables and listings are numbered per chapt
 Additional exported helpers:
 
 - **`appendix(body)`** — Switches headings to `A.1` numbering with localized `Appendix` / `Anhang` supplements and numbers figures per appendix chapter (`A.1`, `A.2`, ...).
-- **`declaration-of-independent-processing`** — Adds the localized HAW Hamburg Declaration of Independent Processing (*Erklärung zur selbstständigen Bearbeitung*). Place it inside `after-content` or at the end of your document.
+- **`declaration-of-independent-processing`** — Adds the localized HAW Hamburg Declaration of Independent Processing (*Erklärung zur selbständigen Bearbeitung*). Place it inside `after-content` or at the end of your document.
 
 ## Examples
 

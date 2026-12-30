@@ -27,7 +27,10 @@ jobs:
           if-no-files-found: ignore
 
       - name: Verify PDF accessibility (PDF/UA-1)
-        run: typst compile --root . --ignore-system-fonts --pdf-standard ua-1 tests/cases/thesis-elements.typ /tmp/ua.pdf
+        run: |
+          for file in tests/cases/thesis-elements.typ examples/bachelor-thesis/main.typ; do
+            typst compile --root . --ignore-system-fonts --pdf-standard ua-1 "$file" /tmp/ua.pdf
+          done
 
       - name: Verify release package generation
         run: |

@@ -45,7 +45,6 @@
   listings: true,
 ) = {
   let THESIS_HEADING_EXTRA_TOP_MARGIN = 70pt
-  let PAGE_MARGIN_TOP = 37mm
 
   // Same distance between paragraphs as `parskip=half` in LaTeX
   let PARAGRAPH_SPACING = 17.2pt
@@ -78,38 +77,35 @@
     keywords: as-array(keywords).filter(keyword => type(keyword) == str),
   )
   set page(
-    margin: (left: 31.5mm, right: 31.5mm, top: PAGE_MARGIN_TOP, bottom: 56mm),
+    margin: (left: 31.5mm, right: 31.5mm, top: 37mm, bottom: 56mm),
     numbering: "i",
     number-align: right,
     binding: left,
     header-ascent: 24pt,
     header: context {
       let current-page = here().page()
-      let headings-on-page = query(heading.where(level: 1)).filter(h => h.location().page() == current-page)
+      let headings = query(heading.where(level: 1)).filter(h => h.location().page() <= current-page)
+      let headings-on-page = headings.filter(h => h.location().page() == current-page)
 
-      if headings-on-page.len() > 0 {
-        if is-thesis {
-          return
-        }
-        if headings-on-page.first().location().position().y <= PAGE_MARGIN_TOP + 2pt {
-          return
-        }
+      // Pages that start a chapter have no header
+      if is-thesis and headings-on-page.len() > 0 {
+        return
       }
 
-      let headings-before = query(selector(heading.where(level: 1)).before(here()))
       let body-start = query(<haw-body-start>)
       if body-start.len() > 0 {
         let body-start-page = body-start.first().location().page()
         if current-page >= body-start-page {
-          headings-before = headings-before.filter(h => h.location().page() >= body-start-page)
+          headings = headings.filter(h => h.location().page() >= body-start-page)
         }
       }
 
-      if headings-before.len() == 0 {
+      if headings.len() == 0 {
         return
       }
 
-      let heading = headings-before.last()
+      // Like in LaTeX, the first heading on this page or else the last one before it
+      let heading = headings-on-page.at(0, default: headings.last())
 
       grid(
         rows: 2,
@@ -130,7 +126,7 @@
   )
 
   // List configuration
-  set list(indent: 16.4pt, spacing: PARAGRAPH_SPACING)
+  set list(indent: 13.4pt, spacing: PARAGRAPH_SPACING, marker: ([•], [–], [∗], [·]))
   set enum(indent: 13.6pt, spacing: PARAGRAPH_SPACING)
   set terms(spacing: PARAGRAPH_SPACING)
   // Lists have a bit more space around them, but not nested ones
@@ -154,9 +150,12 @@
     let (above, below) = if it.kind == table { (26pt, 18pt) } else { (13.8pt, 23pt) }
     block(above: above, below: below, it)
   }
+  // Invisible figures only serve as link targets, e.g. in glossaries. PDF/UA would ask for their alternative text.
+  show figure.where(body: [], caption: none): pdf.artifact
 
   // Bibliography configuration
   set bibliography(title: if is-thesis { translations.bibliography } else { translations.references })
+  show bibliography: set par(spacing: 15.8pt)
 
   // Heading configuration
   // The styles are named after and measured from the headings of the LaTeX templates.
