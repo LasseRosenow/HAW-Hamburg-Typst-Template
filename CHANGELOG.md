@@ -6,6 +6,7 @@
 - Match spacing, headings, running headers and wording of the current HAW LaTeX templates
 - Number figures, tables and listings per chapter in theses (e.g. `Figure 2.1`)
 - Support multiple authors by passing an array to `author`
+- Add `two-sided` option for double-sided printing of theses
 - Fix long listings and titles running off the page
 - Fix PDF bookmarks, PDF/UA export and figure numbering in appendices
 - Fix crashes and blank output for empty fields, and show clear errors for invalid ones

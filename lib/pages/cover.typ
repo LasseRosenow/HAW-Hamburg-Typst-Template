@@ -14,6 +14,7 @@
   study-course: "",
   supervisors: (),
   submission-date: none,
+  two-sided: false,
 ) = {
   let translations = translate(language)
   let supervisor-list = as-array(supervisors)
@@ -125,7 +126,7 @@
 
   if is-thesis {
     // Second cover page
-    pagebreak()
+    pagebreak(to: if two-sided { "odd" })
 
     // Set the document's basic properties.
     set page(

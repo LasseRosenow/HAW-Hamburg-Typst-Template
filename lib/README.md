@@ -92,6 +92,7 @@ All template functions (`report`, `expose`, `bachelor-thesis`, `master-thesis`) 
 | `author` | `""` | Name of the author or an array of names for group work. |
 | `supervisors` | `()` | Single examiner string/content or an array of up to two examiners. |
 | `submission-date` | `none` | `datetime` printed on the cover / title page and stored in PDF metadata. |
+| `two-sided` | `false` | Theses only: layout for double-sided printing, with mirrored margins and every part of the front matter on a right-hand page. |
 | `before-content` | `none` | Content inserted after the front-matter lists and before page 1 (e.g. list of abbreviations). |
 | `after-content` | `none` | Content appended after the main body (e.g. glossary, bibliography, appendix, declaration). |
 | `table-of-contents` | `true` | Toggle the table of contents. |

@@ -35,6 +35,7 @@
   study-course: "",
   supervisors: (),
   submission-date: none,
+  two-sided: false,
   before-content: none,
   after-content: none,
   body,
@@ -77,7 +78,13 @@
     keywords: as-array(keywords).filter(keyword => type(keyword) == str),
   )
   set page(
-    margin: (left: 31.5mm, right: 31.5mm, top: 37mm, bottom: 56mm),
+    margin: (
+      // Both pages of a spread share the space in the middle
+      inside: if two-sided { 25.2mm } else { 31.5mm },
+      outside: if two-sided { 37.8mm } else { 31.5mm },
+      top: 37mm,
+      bottom: 56mm,
+    ),
     numbering: "i",
     number-align: right,
     binding: left,
@@ -110,6 +117,7 @@
       grid(
         rows: 2,
         gutter: 5pt,
+        align: if two-sided and calc.even(current-page) { right } else { left },
         if heading.numbering != none {
           emph(counter(heading.func()).display(at: heading.location()) + h(0.5em) + heading.body)
         } else {
@@ -119,6 +127,17 @@
       )
     },
   )
+  // Two-sided documents have their page numbers on the outside
+  set page(footer: context if page.numbering != none {
+    align(if calc.even(here().page()) { left } else { right }, counter(page).display(page.numbering))
+  }) if two-sided
+
+  // Continues on the next right-hand page and leaves a skipped page blank.
+  let clear-double-page = if two-sided {
+    set page(header: none, footer: none)
+    pagebreak(weak: true, to: "odd")
+  }
+
   set par(leading: 9pt, spacing: PARAGRAPH_SPACING)
   set text(font: "New Computer Modern", lang: language, size: 10.85pt)
   set heading(
@@ -207,6 +226,7 @@
     study-course: study-course,
     supervisors: supervisors,
     submission-date: submission-date,
+    two-sided: two-sided,
   )
 
   // Abstract
@@ -228,36 +248,44 @@
   // Show both languages, the document language first.
   let pages = if language == "en" { (page-en, page-de) } else { (page-de, page-en) }
 
-  // Skip a language if its abstract is `none` or nothing was provided for it.
-  // An empty abstract still shows the title and keywords.
-  pages
-    .filter(p => p.abstract != none and (p.title, p.keywords, p.abstract).any(is-set))
-    .map(p => abstract_page(
-      ..p,
-      title: if is-set(p.title) { p.title } else { title },
-    ))
-    .join(v(20.5pt))
+  // Front matter
+  {
+    show heading.where(level: 1): it => clear-double-page + it
+    clear-double-page
 
-  // Table of contents.
-  if table-of-contents {
-    include "pages/outline.typ"
+    // Skip a language if its abstract is `none` or nothing was provided for it.
+    // An empty abstract still shows the title and keywords.
+    pages
+      .filter(p => p.abstract != none and (p.title, p.keywords, p.abstract).any(is-set))
+      .map(p => abstract_page(
+        ..p,
+        title: if is-set(p.title) { p.title } else { title },
+      ))
+      .join(v(20.5pt))
+
+    // Table of contents.
+    if table-of-contents {
+      include "pages/outline.typ"
+    }
+
+    // List of Figures, List of Tables, Listings
+    if list-of-figures {
+      figure_list(image, translations.list-of-figures)
+    }
+
+    if list-of-tables {
+      figure_list(table, translations.list-of-tables)
+    }
+
+    if listings {
+      figure_list(raw, translations.listings)
+    }
+
+    // Include before-content pages
+    before-content
   }
 
-  // List of Figures, List of Tables, Listings
-  if list-of-figures {
-    figure_list(image, translations.list-of-figures)
-  }
-
-  if list-of-tables {
-    figure_list(table, translations.list-of-tables)
-  }
-
-  if listings {
-    figure_list(raw, translations.listings)
-  }
-
-  // Include before-content pages
-  before-content
+  clear-double-page
 
   // Content
   {
